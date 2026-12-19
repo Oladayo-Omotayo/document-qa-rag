@@ -1,0 +1,5 @@
+# Only needed for the Azure production version in azure/.
+# The local pipeline needs just requirements.txt.
+azure-search-documents>=11.6
+azure-core>=1.30
+openai>=1.50

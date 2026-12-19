@@ -1,0 +1,18 @@
+# Downloaded corpus and built index (recreated by src/download_corpus.py
+# and src/build_index.py; the texts are public domain but large)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / local config -- Azure settings come from environment variables
+.env
+*.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
