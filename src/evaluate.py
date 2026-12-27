@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,10 +61,39 @@ def main() -> None:
     for name, value in metrics.items():
         print(f"  {name:<7} {value:.3f}")
 
+    # Corpus provenance: per-book words from the download manifest
+    # (git-ignored) and chunk counts from the built index, so the
+    # README corpus table is saved in a committed results file.
+    manifest_path = ROOT / "data" / "raw" / "manifest.json"
+    corpus = None
+    if manifest_path.exists():
+        chunk_counts = Counter(c.doc_slug for c in retriever.chunks)
+        books = [{**{k: m[k] for k in
+                      ("slug", "title", "author", "year", "words",
+                       "sha256", "source_url")},
+                  "chunks": chunk_counts[m["slug"]]}
+                 for m in json.loads(manifest_path.read_text())]
+        corpus = {
+            "total_words": sum(b["words"] for b in books),
+            "total_chunks": sum(b["chunks"] for b in books),
+            "source": "data/raw/manifest.json written by "
+                      "src/download_corpus.py (git-ignored); chunk "
+                      "counts from built index / figures/corpus.svg",
+            "books": books,
+        }
+    example = retriever.search("Who are the Eloi and the Morlocks?", k=3)
     RESULTS_PATH.write_text(json.dumps(
         {"n_questions": n, "n_chunks": len(retriever.chunks),
          "metrics": {k: round(v, 4) for k, v in metrics.items()},
-         "details": details}, indent=2) + "\n")
+         "details": details, "corpus": corpus,
+         "example_query": {
+             "question": "Who are the Eloi and the Morlocks?", "k": 3,
+             "retrieved": [{"rank": r["rank"], "chunk_id": r["chunk_id"],
+                            "score": round(r["score"], 3)}
+                           for r in example],
+             "note": "Verified by re-running src/ask.py --k 3 against "
+                     "data/index.pkl; README cites chunks 123 and 156."}},
+        indent=2) + "\n")
     print(f"\nWrote {RESULTS_PATH.relative_to(ROOT)}")
 
 

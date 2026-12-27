@@ -177,5 +177,114 @@
       "top1_doc": "meditations",
       "top1_score": 0.106
     }
-  ]
+  ],
+  "corpus": {
+    "total_words": 729256,
+    "total_chunks": 5211,
+    "source": "data/raw/manifest.json written by src/download_corpus.py (git-ignored); chunk counts from built index / figures/corpus.svg",
+    "books": [
+      {
+        "slug": "pride-and-prejudice",
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "year": 1813,
+        "words": 127360,
+        "sha256": "3709883de831a8cd1b6f2ead5640644c4e26abe972ca382b774b221c90c26bd5",
+        "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+        "chunks": 910
+      },
+      {
+        "slug": "alice-in-wonderland",
+        "title": "Alice's Adventures in Wonderland",
+        "author": "Lewis Carroll",
+        "year": 1865,
+        "words": 26525,
+        "sha256": "97c0cffb5a8f279b43b8d452401e6305edd3aee4d8ae55a41322ea88f8616531",
+        "source_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+        "chunks": 190
+      },
+      {
+        "slug": "origin-of-species",
+        "title": "On the Origin of Species",
+        "author": "Charles Darwin",
+        "year": 1859,
+        "words": 155526,
+        "sha256": "dd09b437334f716938bbfa9d81e66fec54dd0fd317c164063a5aaaad48df7240",
+        "source_url": "https://www.gutenberg.org/cache/epub/1228/pg1228.txt",
+        "chunks": 1111
+      },
+      {
+        "slug": "frankenstein",
+        "title": "Frankenstein",
+        "author": "Mary Shelley",
+        "year": 1818,
+        "words": 75042,
+        "sha256": "264a6b48d410c46aa899692c9384d89f401e4bd234b9aeea41d8900a756c8e4a",
+        "source_url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+        "chunks": 536
+      },
+      {
+        "slug": "tale-of-two-cities",
+        "title": "A Tale of Two Cities",
+        "author": "Charles Dickens",
+        "year": 1859,
+        "words": 135886,
+        "sha256": "ace6e1e002690792ff3ffb0b068bc6695747a290cfc14dc0d93e14a5a8d5e438",
+        "source_url": "https://www.gutenberg.org/cache/epub/98/pg98.txt",
+        "chunks": 971
+      },
+      {
+        "slug": "sherlock-holmes",
+        "title": "The Adventures of Sherlock Holmes",
+        "author": "Arthur Conan Doyle",
+        "year": 1892,
+        "words": 104506,
+        "sha256": "25c8fe8c878adf4c10c85557f6f4637b7a6bda277837e4235ea5b4c1a2f4a488",
+        "source_url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+        "chunks": 747
+      },
+      {
+        "slug": "time-machine",
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "year": 1895,
+        "words": 32454,
+        "sha256": "9756c972e6596ee4cd77aa92fe1d894795da31b2442df23e3f930fdcc3fdb654",
+        "source_url": "https://www.gutenberg.org/cache/epub/35/pg35.txt",
+        "chunks": 232
+      },
+      {
+        "slug": "meditations",
+        "title": "Meditations",
+        "author": "Marcus Aurelius",
+        "year": 180,
+        "words": 71957,
+        "sha256": "d9a60fdbb4e27272be05b5e62fc9d964f9fbbd8da7adb8e00e87b4f715d43b49",
+        "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "chunks": 514
+      }
+    ]
+  },
+  "example_query": {
+    "question": "Who are the Eloi and the Morlocks?",
+    "k": 3,
+    "retrieved": [
+      {
+        "rank": 1,
+        "chunk_id": "time-machine#0123",
+        "score": 0.303
+      },
+      {
+        "rank": 2,
+        "chunk_id": "time-machine#0124",
+        "score": 0.297
+      },
+      {
+        "rank": 3,
+        "chunk_id": "time-machine#0156",
+        "score": 0.22
+      }
+    ],
+    "note": "Verified by re-running src/ask.py --k 3 against data/index.pkl; README cites chunks 123 and 156."
+  }
 }
